@@ -94,6 +94,33 @@ const steps = [
         <a class="btn" href="#">Quiero ser cliente piloto</a>
       </article>
     </section>
+
+    <section id="interes" class="container lead">
+      <article class="lead-card">
+        <div>
+          <span class="mini-pill">¿Te interesa?</span>
+          <h2>Déjanos tu correo y te contactamos</h2>
+          <p>
+            Te mostramos una demo, resolvemos dudas y te ayudamos a activar tu
+            cuenta en minutos.
+          </p>
+        </div>
+
+        <form class="lead-form" method="post" action="#">
+          <label for="email">Correo</label>
+          <div class="lead-row">
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="tunegocio@email.com"
+              required
+            />
+            <button class="btn" type="submit">Quiero información</button>
+          </div>
+        </form>
+      </article>
+    </section>
   </main>
 </Layout>
 
@@ -308,6 +335,63 @@ const steps = [
     border-radius: 24px;
     padding: 2rem;
   }
+
+  .lead {
+    margin-bottom: 3.5rem;
+  }
+
+  .lead-card {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1rem;
+    background: linear-gradient(180deg, #ffffff, #f8fbff);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 1.2rem;
+  }
+
+  .lead-card h2 {
+    margin: 0.4rem 0;
+    font-size: 1.8rem;
+  }
+
+  .lead-card p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .lead-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  .lead-form label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #334155;
+  }
+
+  .lead-row {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .lead-row input {
+    flex: 1;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 0.85rem 0.9rem;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  .lead-row input:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 4px rgb(37 99 235 / 0.12);
+  }
   .price {
     font-size: 2rem;
     font-weight: 800;
@@ -331,8 +415,13 @@ const steps = [
     }
     .stats,
     .cards,
-    .steps-grid {
+    .steps-grid,
+    .lead-card {
       grid-template-columns: 1fr;
+    }
+
+    .lead-row {
+      flex-direction: column;
     }
   }
 </style>
