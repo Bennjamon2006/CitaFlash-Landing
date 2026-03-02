@@ -65,10 +65,18 @@ const steps = [
     </section>
 
     <section id="como-funciona" class="container how">
-      <h2>Cómo funciona</h2>
-      <ol>
-        {steps.map((step) => (
-          <li>{step}</li>
+      <div class="how-head">
+        <span class="mini-pill">Flujo en 3 pasos</span>
+        <h2>Cómo funciona</h2>
+        <p>Configuración rápida para empezar a recuperar citas en el mismo día.</p>
+      </div>
+
+      <ol class="steps-grid">
+        {steps.map((step, i) => (
+          <li>
+            <span class="step-num">0{i + 1}</span>
+            <p>{step}</p>
+          </li>
         ))}
       </ol>
     </section>
@@ -220,16 +228,78 @@ const steps = [
   .pricing {
     margin-bottom: 3rem;
   }
+
+  .how {
+    background: linear-gradient(180deg, #ffffff, #f7faff);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 1.4rem;
+  }
+
+  .how-head {
+    margin-bottom: 1rem;
+  }
+
+  .mini-pill {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    background: #dbeafe;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    margin-bottom: 0.5rem;
+  }
+
   .how h2,
   .pricing h2 {
-    margin-bottom: 0.8rem;
+    margin: 0;
+    margin-bottom: 0.35rem;
     font-size: 1.8rem;
   }
-  .how ol {
+
+  .how-head p {
     margin: 0;
-    padding-left: 1.2rem;
     color: var(--muted);
-    line-height: 1.8;
+  }
+
+  .steps-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .steps-grid li {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 10px 20px rgb(37 99 235 / 0.06);
+  }
+
+  .step-num {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, var(--primary), var(--primary-2));
+    color: white;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.6rem;
+  }
+
+  .steps-grid p {
+    margin: 0;
+    color: var(--text);
+    line-height: 1.55;
+    font-weight: 500;
   }
 
   .pricing article {
@@ -260,7 +330,8 @@ const steps = [
       display: none;
     }
     .stats,
-    .cards {
+    .cards,
+    .steps-grid {
       grid-template-columns: 1fr;
     }
   }
