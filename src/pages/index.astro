@@ -122,6 +122,13 @@ const steps = [
       </article>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© {new Date().getFullYear()} CitaFlash · Hecho para PyMEs con agenda.</p>
+      <a href="#">contacto@citaflash.cl</a>
+    </div>
+  </footer>
 </Layout>
 
 <style>
@@ -337,7 +344,32 @@ const steps = [
   }
 
   .lead {
-    margin-bottom: 3.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--line);
+    background: #ffffff;
+    margin-top: 1rem;
+    padding: 1.4rem 0 2.2rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    color: #64748b;
+    font-size: 0.95rem;
+  }
+
+  .footer-inner p {
+    margin: 0;
+  }
+
+  .footer-inner a {
+    color: #334155;
+    font-weight: 600;
   }
 
   .lead-card {
@@ -422,6 +454,11 @@ const steps = [
 
     .lead-row {
       flex-direction: column;
+    }
+
+    .footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 </style>
