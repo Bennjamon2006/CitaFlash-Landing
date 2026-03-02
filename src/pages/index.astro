@@ -106,7 +106,7 @@ const steps = [
           </p>
         </div>
 
-        <form class="lead-form" method="post" action="/api/leads">
+        <form class="lead-form" method="post" action="/api/leads" id="lead-form">
           <label for="email">Correo</label>
           <div class="lead-row">
             <input
@@ -116,8 +116,9 @@ const steps = [
               placeholder="tunegocio@email.com"
               required
             />
-            <button class="btn" type="submit">Quiero información</button>
+            <button class="btn" type="submit" id="lead-submit">Quiero información</button>
           </div>
+          <p id="lead-feedback" class="lead-feedback" aria-live="polite"></p>
         </form>
       </article>
     </section>
@@ -129,6 +130,53 @@ const steps = [
       <a href="#">contacto@citaflash.cl</a>
     </div>
   </footer>
+  <script>
+    const form = document.querySelector('#lead-form');
+    const feedback = document.querySelector('#lead-feedback');
+    const submitBtn = document.querySelector('#lead-submit');
+
+    if (form && feedback && submitBtn) {
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const data = new FormData(form);
+        const email = String(data.get('email') ?? '').trim();
+
+        if (!email) {
+          feedback.textContent = 'Ingresa un correo válido.';
+          feedback.dataset.state = 'error';
+          return;
+        }
+
+        submitBtn.setAttribute('disabled', 'true');
+        feedback.textContent = 'Enviando...';
+        feedback.dataset.state = 'loading';
+
+        try {
+          const response = await fetch('/api/leads', {
+            method: 'POST',
+            headers: {
+              'content-type': 'application/json',
+            },
+            body: JSON.stringify({ email }),
+          });
+
+          if (!response.ok) {
+            throw new Error('No se pudo enviar');
+          }
+
+          form.reset();
+          feedback.textContent = '¡Listo! Te contactaremos pronto.';
+          feedback.dataset.state = 'success';
+        } catch (error) {
+          feedback.textContent = 'Hubo un problema. Intenta nuevamente.';
+          feedback.dataset.state = 'error';
+        } finally {
+          submitBtn.removeAttribute('disabled');
+        }
+      });
+    }
+  </script>
 </Layout>
 
 <style>
@@ -202,6 +250,12 @@ const steps = [
     color: white;
     font-weight: 700;
     border: 0;
+    cursor: pointer;
+  }
+
+  .btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
   }
   .btn-small {
     padding: 0.55rem 0.9rem;
@@ -398,6 +452,25 @@ const steps = [
     flex-direction: column;
     gap: 0.5rem;
     justify-content: center;
+  }
+
+  .lead-feedback {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    min-height: 1.2rem;
+    color: #475569;
+  }
+
+  .lead-feedback[data-state='success'] {
+    color: #166534;
+  }
+
+  .lead-feedback[data-state='error'] {
+    color: #b91c1c;
+  }
+
+  .lead-feedback[data-state='loading'] {
+    color: #1d4ed8;
   }
 
   .lead-form label {
