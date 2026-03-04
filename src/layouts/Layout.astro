@@ -1,3 +1,7 @@
+---
+import Analytics from "../components/Analytics.astro";
+---
+
 <!doctype html>
 <html lang="es">
   <head>
@@ -11,6 +15,7 @@
       content="Landing para SaaS de recordatorios automáticos de citas por WhatsApp para PyMEs."
     />
     <title>CitaFlash | Recordatorios por WhatsApp para PyMEs</title>
+    <Analytics />
   </head>
   <body>
     <slot />
@@ -37,9 +42,22 @@
     margin: 0;
     width: 100%;
     min-height: 100%;
-    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family:
+      Inter,
+      system-ui,
+      -apple-system,
+      Segoe UI,
+      Roboto,
+      Helvetica,
+      Arial,
+      sans-serif;
     color: var(--text);
-    background: radial-gradient(circle at 10% 10%, #dceafe 0%, var(--bg) 35%, #fff 100%);
+    background: radial-gradient(
+      circle at 10% 10%,
+      #dceafe 0%,
+      var(--bg) 35%,
+      #fff 100%
+    );
   }
 
   a {
